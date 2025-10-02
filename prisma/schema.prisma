@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id             Int      @id @default(autoincrement())
+  nome           String
+  email          String
+  telefone       String
+  cargo          String
+  dataNascimento DateTime @map("data_nascimento") @db.Date
+  mensagem       String
+  utm_source     String?
+  utm_medium     String?
+  utm_campaign   String?
+  utm_term       String?
+  utm_content    String?
+  gclid          String?
+  fbclid         String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("leads")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
